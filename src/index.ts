@@ -1,14 +1,16 @@
 import express from 'express'
+const PORT = process.env.PORT || 3000
 
 const app = express()
 
-const welcomeStrings = [
-  "Hello Express!",
-  "To learn more about Express on Vercel, visit https://vercel.com/docs/frameworks/backend/express",
-]
+app.use(express.json())
 
 app.get('/', (_req, res) => {
-  res.send(welcomeStrings.join('\n\n'))
+  res.send('Hello world!')
+})
+
+app.listen(PORT, () => {
+  console.log('Server is running on port', PORT)
 })
 
 export default app
